@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Simple Notes</title>
+<style>
+body{
+    font-family:Arial;
+    max-width:500px;
+    margin:30px auto;
+    padding:20px;
+}
+textarea{
+    width:100%;
+    height:100px;
+    padding:10px;
+}
+button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+}
+.note{
+    background:#f2f2f2;
+    padding:10px;
+    margin-top:10px;
+    border-radius:8px;
+}
+</style>
+</head>
+<body>
+
+<h2>Simple Notes</h2>
+
+<textarea id="text" placeholder="Type here..."></textarea>
+<button onclick="saveNote()">Save</button>
+
+<div id="notes"></div>
+
+<script>
+let notes = JSON.parse(localStorage.getItem("notes")) || [];
+
+function showNotes(){
+    let output="";
+    notes.forEach(n=>{
+        output += `<div class="note">${n}</div>`;
+    });
+    document.getElementById("notes").innerHTML=output;
+}
+
+function saveNote(){
+    let text=document.getElementById("text").value.trim();
+    if(text=="") return;
+    notes.unshift(text);
+    localStorage.setItem("notes",JSON.stringify(notes));
+    document.getElementById("text").value="";
+    showNotes();
+}
+
+showNotes();
+</script>
+
+</body>
+</html>
